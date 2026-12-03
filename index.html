@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AllergyGuard AI — Scan Smart. Eat Safe.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<section class="auth-screen" id="authScreen">
+  <div class="auth-card glass">
+    <div class="brand"><span class="brand-icon">✦</span> AllergyGuard <em>AI</em></div>
+    <p class="eyebrow">YOUR PERSONAL FOOD SAFETY COMPANION</p>
+    <h1>Eat with<br><span>confidence.</span></h1>
+    <p class="muted">Scan ingredient labels, check your allergens, and make more informed food choices.</p>
+    <div class="tabs"><button id="loginTab" class="active">Sign in</button><button id="signupTab">Create account</button></div>
+    <form id="authForm"><label>Email address<input id="email" type="email" placeholder="you@example.com" required></label><label>Password<input id="password" type="password" minlength="6" placeholder="At least 6 characters" required></label><button class="primary wide" id="authSubmit">Sign in <span>→</span></button></form>
+    <p id="authMessage" class="note">Sign in to save your allergy profile and scan history.</p>
+    <small class="muted">Your allergy profile is private to your account.</small>
+  </div>
+  <div class="auth-visual"><div class="orbit"></div><div class="orbit orbit2"></div><div class="food">🥑</div><div class="float f1">✓ &nbsp; Ingredient checked</div><div class="float f2">✦ &nbsp; Personal allergy profile</div><p>Know what's inside.<br><b>Choose what feels right.</b></p></div>
+</section>
+<div class="app hidden" id="app">
+  <aside class="sidebar glass">
+    <div class="brand"><span class="brand-icon">✦</span> AllergyGuard <em>AI</em></div>
+    <p class="side-label">WORKSPACE</p>
+    <button class="nav active" data-page="dashboard">◫ &nbsp; Overview</button><button class="nav" data-page="scanner">◎ &nbsp; Food scanner</button><button class="nav" data-page="history">◷ &nbsp; Scan history</button><button class="nav" data-page="profile">♡ &nbsp; Allergy profile</button>
+    <div class="userbox"><span id="avatar" class="avatar">A</span><div><b id="userEmail">Account</b><small>Personal workspace</small></div><button id="logoutBtn" title="Sign out">↗</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">YOUR FOOD SAFETY SPACE</p><h2 id="pageTitle">Overview</h2></div><span class="secure">● &nbsp; Private workspace</span></header>
+    <section class="page active" id="dashboardPage">
+      <div class="hero glass"><div><p class="eyebrow">WELCOME TO ALLERGYGUARD</p><h1>Make every bite<br><span>a better-informed choice.</span></h1><p class="muted">Your food label assistant is ready when you are.</p><button class="primary" data-go="scanner">Scan a food label &nbsp; →</button></div><div class="hero-art"><div class="plate">🥗</div><i>✦</i></div></div>
+      <div class="stats"><article class="glass"><span>◎</span><small>Total scans</small><strong id="totalScans">0</strong><p>Products checked</p></article><article class="glass"><span class="green">✓</span><small>No text match</small><strong id="clearScans">0</strong><p>Not a safety guarantee</p></article><article class="glass"><span class="amber">!</span><small>Allergen matches</small><strong id="matchScans">0</strong><p>Review before consuming</p></article></div>
+      <div class="section-title"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Recent scans</h3></div><button class="link" data-go="history">View all →</button></div><div class="glass list" id="recentList"></div>
+    </section>
+    <section class="page" id="scannerPage">
+      <div class="intro"><p class="eyebrow">AI INGREDIENT CHECK</p><h1>What's in your food?</h1><p class="muted">Upload a clear photo of the ingredient label. We'll extract the text and compare it with your allergy profile.</p></div>
+      <div class="scanner-grid">
+        <section class="glass panel"><div class="panel-title"><span class="step">01</span><h3>Upload ingredient label</h3></div>
+          <label class="dropzone" id="dropzone" for="imageInput"><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload">↑</span><b>Drop your label image here</b><small>or <u>browse files</u></small><small class="muted">JPG, PNG or WEBP · up to 8 MB</small></label>
+          <div class="preview hidden" id="previewWrap"><img id="previewImage" alt="Selected food label"><div><b id="fileName"></b><button class="link" id="removeImage">Remove image</button></div></div>
+          <button class="primary wide" id="scanBtn" disabled>Analyze ingredients <span>✦</span></button><p class="tiny muted">Image is processed by your local Flask OCR service.</p>
+        </section>
+        <section class="glass panel"><div class="panel-title"><span class="step">02</span><h3>Your allergy profile</h3></div><p class="muted">These are the ingredients we'll look for.</p><div id="scannerAllergies" class="chips">No allergens selected yet.</div><button class="link" data-go="profile">Edit allergy profile →</button><div class="notice">ⓘ Always verify the complete package label, including precautionary statements such as “may contain”.</div></section>
+      </div>
+      <section class="glass panel result hidden" id="resultPanel"><div class="result-head"><div><p class="eyebrow">SCAN REPORT</p><h3 id="resultTitle">Analysis result</h3></div><span id="resultBadge" class="badge">REVIEW</span></div><p id="resultSummary" class="muted"></p><div id="matchesList"></div><div class="extracted"><b>Extracted ingredient text</b><p id="extractedText"></p></div><p class="tiny muted">This automated text check may miss allergens, synonyms, hidden ingredients, or cross-contact warnings. It cannot confirm that food is safe.</p></section>
+    </section>
+    <section class="page" id="historyPage"><div class="intro"><p class="eyebrow">YOUR ACTIVITY</p><h1>Scan history</h1><p class="muted">A record of the ingredient labels you've checked.</p></div><div class="glass list" id="historyList"></div></section>
+    <section class="page" id="profilePage"><div class="intro"><p class="eyebrow">PERSONAL SETTINGS</p><h1>Your allergy profile</h1><p class="muted">Choose the allergens you want AllergyGuard to check for.</p></div><section class="glass panel profile-panel"><div class="panel-title"><span class="step">♡</span><h3>Allergens to watch</h3><span class="tag">Saved to Supabase</span></div><p class="muted">Select any that apply. The built-in list is a starter screening list.</p><div id="allergenOptions" class="allergen-grid"></div><label class="custom-label">Add another ingredient or allergen<input id="customAllergen" placeholder="e.g. mustard, lupin"></label><button class="primary" id="saveProfile">Save allergy profile →</button><p id="profileMessage" class="note"></p></section></section>
+    <footer>AllergyGuard AI · Scan smart. Eat safe. <span>Not a substitute for medical advice or label verification.</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div><script src="config.js"></script><script src="script.js"></script>
+</body></html>
