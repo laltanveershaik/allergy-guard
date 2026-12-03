@@ -73,6 +73,10 @@ Open `http://127.0.0.1:5500` in your browser. Do not double-click `index.html`; 
 3. Open Allergy profile and select the allergens to check; save.
 4. Open Food scanner and upload a clear, close-up photo of the ingredients list.
 5. Review extracted text and matches carefully. The app saves the scan to your Supabase account.
+<img width="1440" height="1000" alt="01-dashboard" src="https://github.com/user-attachments/assets/fd204ad7-a17f-40eb-9c42-1d5c746c0f62" />
+<img width="1440" height="1000" alt="02-food-scanner" src="https://github.com/user-attachments/assets/21e8a3e0-375b-49e0-b4a1-4019e8414540" />
+<img width="1440" height="1000" alt="04-scan-history" src="https://github.com/user-attachments/assets/bcb4fc46-6eed-40b1-89a2-0ad39dafa630" />
+
 
 ## Troubleshooting
 - **"Add Supabase URL and anon key"**: check `config.js` values; refresh page.
